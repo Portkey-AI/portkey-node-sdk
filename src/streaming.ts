@@ -223,7 +223,11 @@ class LineDecoder {
       this.buffer = [];
     }
 
-    if (!trailingNewline) {
+    if (trailingNewline) {
+      // The last split element starts the next line. Only a second
+      // line ending completes a blank line and dispatches an SSE event.
+      lines.pop();
+    } else {
       this.buffer = [lines.pop() || ''];
     }
 
